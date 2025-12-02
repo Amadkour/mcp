@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  mcp-server:
+    build: .
+    command: python server/main.py
+    volumes:
+      - ./server:/app/server
+      - ./database:/app/database
+      - hr-data:/data
+    environment:
+      - COHERE_API_KEY=${COHERE_API_KEY}
+      - STAFFGATEWAY_API_KEY=${STAFFGATEWAY_API_KEY}
+      - CLAUDE_API_KEY=${CLAUDE_API_KEY}
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  mcp-client:
+    build: .
+    command: python client/chat_client.py
+    volumes:
+      - ./client:/app/client
+      - ./server:/app/server
+    environment:
+      - CLAUDE_API_KEY=${CLAUDE_API_KEY}
+    depends_on:
+      - mcp-server
+    stdin_open: true
+    tty: true
+
+  web-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_MCP_SERVER_URL=http://mcp-server:8000
+    depends_on:
+      - mcp-server
+
+volumes:
+  hr-data:

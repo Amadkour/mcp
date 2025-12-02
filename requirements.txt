@@ -1,0 +1,18 @@
+# Cohere SDK
+cohere>=5.0.0
+
+# MCP
+mcp>=0.1.0
+
+# Async & Web
+aiohttp>=3.9.0
+asyncio
+
+# Data
+pydantic>=2.0.0
+
+# Environment
+python-dotenv>=1.0.0
+
+# Optional for better date parsing
+dateparser>=1.1.0
